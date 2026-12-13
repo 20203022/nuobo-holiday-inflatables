@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout::head('Redirecting to Alipay...')"></head>
+<body class="bg-dark text-white">
+<div id="app" class="min-h-screen flex flex-col items-center justify-center">
+    <div class="profile-card fade-in text-center" style="max-width:420px;margin:auto;">
+        <div class="py-4">
+            <div class="text-4xl mb-4">⏳</div>
+        <h1 class="page-title" style="font-size:1.5rem;margin-bottom:1rem;">Redirecting to Alipay...</h1>
+        <p class="text-gray-500 mb-6">Please wait while we redirect you to Alipay payment page.</p>
+        <div th:utext="${alipayForm}"></div>
+        <script>document.addEventListener('DOMContentLoaded', function() { document.querySelector('form').submit(); });</script>
+    </div>
+</div>
+</body>
+</html>

@@ -58,3 +58,9 @@ https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/environments/RoomEnviron
 The hero and globe share one locally bundled Three.js engine. Rendering stops
 offscreen and in hidden tabs, respects reduced motion, and limits DPR to 1.25
 and frame rate to 25 fps. Original product images remain the WebGL fallback.
+
+## December 2026 storefront assets
+
+The Nuobo logo and catalog photos are existing brand and product assets. The release includes 343 WebP product images under `images/nuobo-v2/products/`. The original high-resolution gallery uploads remain on the site. AI-assisted winter, Halloween and entrance compositions under `images/nuobo-edit-1213/` are illustrative concepts based on catalog photographs. The sewing illustration and seasonal backdrops are illustrative as well.
+
+The bundled Plus Jakarta Sans and Cormorant files include their OFL notices under `images/nuobo-v2/media/` and `images/nuobo-signature-261213/`. The current product comparison, quick view and buyer support tools use local browser assets.

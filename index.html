@@ -1,81 +1,109 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout::head('Wholesale Holiday Inflatables Manufacturer | Christmas & Halloween | Nuobo')}"></head>
-<body><div class="min-h-screen flex flex-col">
+<!doctype html>
+<html xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en" xmlns:th="http://www.thymeleaf.org" data-integration="nuobo">
+<head>
+<link rel="canonical" href="https://nuobo.store/">
+<meta name="_csrf" th:content="${_csrf?.token}">
+<meta name="_csrf_parameter" th:content="${_csrf?.parameterName}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuobo | Wholesale Christmas &amp; Halloween Inflatables</title>
+<meta name="description" content="Browse Nuobo Christmas and Halloween inflatables by design, size and model. Request a wholesale quote or discuss OEM and ODM production in Yiwu, China.">
+<meta name="theme-color" content="#164845"><meta property="og:title" content="Nuobo Holiday Inflatables"><meta property="og:image" content="https://nuobo.store/images/nuobo-global-v5/santa.webp">
+<link rel="icon" href="/favicon.svg?v=nuobo-original"><link rel="preload" as="font" href="/images/nuobo-v2/media/jakarta.woff2" type="font/woff2" crossorigin><link rel="preload" href="/images/nuobo-air-1213/frost.webp" as="image">
+<link rel="stylesheet" href="/images/nb-store-261213/home.css"><link rel="stylesheet" href="/images/nb-store-261213/shell.css"><script defer src="/images/nuobo-shop-1213/home.js"></script>
+<link rel="stylesheet" href="/images/nuobo-global-v5/global.css"><script src="/images/nuobo-air-1213/motion.js" defer></script><link rel="stylesheet" href="/images/nuobo-orbit-261213/orbit.css?v=2"><link rel="modulepreload" href="/images/nuobo-orbit-261213/models.js"><link rel="modulepreload" href="/images/nuobo-orbit-261213/renderer.js"><script type="module" src="/images/nuobo-air-1213/turntable.js"></script><link rel="stylesheet" href="/images/nuobo-unified-1213/design.css"><script defer src="/images/nuobo-unified-1213/ui.js"></script><link rel="stylesheet" href="/images/nuobo-air-1213/daylight.css"><link rel="stylesheet" href="/images/nuobo-edit-1213/edit.css"><script defer src="/images/nuobo-edit-1213/edit.js"></script><link rel="stylesheet" href="/images/nuobo-shop-1213/shop.css"><script defer src="/images/nuobo-shop-1213/shop.js"></script></head>
+<body id="home" class="nb-home">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.5"/><path d="m16 16 5.2 5.2"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 13q0 1-1 1H4q-1 0-1-1Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13L18 12Z" fill="currentColor"/></symbol>
+</svg>
+<a class="skip" href="#products">Skip to products</a>
 <header th:replace="~{layout::navbar}"></header>
-<main class="flex-1 compact-home">
-  <section class="holiday-hero" aria-labelledby="holiday-hero-title">
-    <img class="holiday-hero-backdrop" src="/images/editorial/holiday-foliage.webp" alt="" width="2200" height="1469" fetchpriority="high">
-    <canvas id="nuobo-hero-scene" class="hero-scene-canvas" aria-hidden="true"></canvas>
-    <div class="container holiday-hero-inner">
-      <div class="hero-scene-controls"><div role="group" aria-label="Featured holiday"><button type="button" data-scene-theme="christmas" aria-pressed="true">Christmas</button><button type="button" data-scene-theme="halloween" aria-pressed="false">Halloween</button></div><button type="button" id="hero-scene-toggle" aria-pressed="false" hidden>Pause scene</button></div>
-      <div class="holiday-hero-copy">
-        <p class="eyebrow">Nuobo / Holiday collection</p>
-        <h1 id="holiday-hero-title">Holiday<br><em>inflatables.</em></h1>
-        <p>Big ideas. Beautiful celebrations.<br>Bring Christmas and Halloween to life with<br>characters made to stand out.</p>
-        <div class="holiday-hero-actions"><a href="/products" class="btn btn-gold">Shop the collection <span aria-hidden="true">&rarr;</span></a><a href="/inquiry" class="text-link">Wholesale inquiry <span aria-hidden="true">&nearr;</span></a></div>
-      </div>
-      <a class="holiday-hero-products" href="/category/christmas" aria-label="Explore Nuobo Christmas inflatables" data-scene-products>
-        <img class="hero-product-tree" src="/images/editorial/QM0924-3M-cutout.webp" width="499" height="621" alt="Nuobo Christmas dragon and decorated tree inflatable" fetchpriority="high">
-        <img class="hero-product-stack" src="/images/editorial/QM01185-2M-cutout.webp" width="251" height="613" alt="Nuobo Santa, reindeer and snowman inflatable" decoding="async">
-      </a>
-      <div class="holiday-hero-bottom"><span>10+ years of design &amp; manufacturing</span><span>Single orders / Wholesale / Custom designs</span><a href="/category/christmas">Christmas <span aria-hidden="true">&nearr;</span></a><a href="/category/halloween">Halloween <span aria-hidden="true">&nearr;</span></a></div>
-    </div>
-  </section>
-
-  <section class="home-catalog" id="collections" aria-labelledby="home-catalog-title"><div class="container">
-    <div class="home-catalog-heading"><h2 id="home-catalog-title">Meet the collection.</h2><div class="home-product-tabs" role="tablist" aria-label="Product collections"><button type="button" id="tab-arrivals" role="tab" aria-selected="true" aria-controls="panel-arrivals" data-product-tab="panel-arrivals">New arrivals</button><button type="button" id="tab-bestsellers" role="tab" aria-selected="false" aria-controls="panel-bestsellers" tabindex="-1" data-product-tab="panel-bestsellers">Best sellers</button></div><a class="text-link" href="/products">All products <span aria-hidden="true">&rarr;</span></a></div>
-    <div role="tabpanel" id="panel-arrivals" aria-labelledby="tab-arrivals" class="product-grid" th:if="${newArrivals != null}"><th:block th:each="p, stat : ${newArrivals}" th:if="${stat.index < 4}"><article th:replace="~{fragments/home-product :: card(${p})}"></article></th:block></div>
-    <div role="tabpanel" id="panel-bestsellers" aria-labelledby="tab-bestsellers" class="product-grid" hidden th:if="${bestSellers != null}"><th:block th:each="p, stat : ${bestSellers}" th:if="${stat.index < 4}"><article th:replace="~{fragments/home-product :: card(${p})}"></article></th:block></div>
-  </div></section>
-
-  <section class="home-holidays" aria-label="Shop by holiday"><div class="container home-holiday-grid">
-    <a href="/category/christmas" class="home-holiday-photo fade-in"><img src="/images/editorial/holiday-gifting.webp" width="1400" height="933" alt="Christmas gift wrapped with a red ribbon" loading="lazy" decoding="async"><div><p>Christmas collection</p><h2>Make room<br>for wonder.</h2><span>Explore Christmas <i aria-hidden="true">&nearr;</i></span></div></a>
-    <a href="/category/halloween" class="home-holiday-photo fade-in"><img src="/images/editorial/halloween-display.webp" width="1800" height="1200" alt="Skeletons in a colorful Halloween display" loading="lazy" decoding="async"><div><p>Halloween collection</p><h2>Full of<br>character.</h2><span>Explore Halloween <i aria-hidden="true">&nearr;</i></span></div></a>
-  </div></section>
-
-  <section class="home-story" aria-labelledby="home-story-title"><div class="container home-story-grid">
-    <div class="home-story-photo"><img src="/images/company/real-scale-tree-workshop.jpg" width="1024" height="1024" alt="Nuobo Christmas tree inflatable being displayed in the workshop" loading="lazy" decoding="async"><span>Yiwu, China / Nuobo</span></div>
-    <div class="home-story-copy">
-      <p class="eyebrow">Design. Manufacture. Celebrate.</p>
-      <h2 id="home-story-title">A decade of craft.<br><em>A world of celebration.</em></h2>
-      <p>Nuobo brings 3D design, manufacturing, and export together for holiday inflatable decorations. Our design team began in 2013; expanded production in 2021 brought an independent quality management system.</p>
-      <dl class="home-story-facts"><div><dt>2013</dt><dd>Design team established</dd></div><div><dt>2021</dt><dd>Production expanded</dd></div><div><dt>OEM / ODM</dt><dd>Your brand, our expertise</dd></div></dl>
-      <div class="home-craft-lines"><p><strong>Design &amp; printing</strong><span>3D pattern making and high-definition heat transfer for distinctive shapes and accurate graphics.</span></p><p><strong>Production &amp; quality</strong><span>Automated cutting, industrial sewing, material checks, inflation testing, and final packing inspections.</span></p></div>
-      <a href="/about" class="text-link">Meet Nuobo <span aria-hidden="true">&nearr;</span></a>
-    </div>
-  </div></section>
-
-  <section class="world-stage world-stage-compact world-stage-large" id="global-reach" aria-labelledby="global-reach-title">
-    <div class="container world-stage-grid">
-      <div class="world-stage-copy">
-        <p class="eyebrow">From Yiwu to the world</p>
-        <h2 id="global-reach-title">Local craft.<br><em>Global reach.</em></h2>
-        <p class="world-stage-lead">Holiday inflatables for retailers, importers, events, and online sellers across Europe, North America, Southeast Asia, and the Middle East.</p>
-        <ol class="home-capabilities"><li><span>01</span>OEM &amp; custom product development</li><li><span>02</span>Bulk orders &amp; export packing</li><li><span>03</span>International shipping support</li></ol>
-        <div class="home-sourcing-actions"><a href="/inquiry" class="btn btn-gold">Discuss your project <span aria-hidden="true">&nearr;</span></a></div>
-        <button type="button" class="home-film-trigger" data-film-open aria-haspopup="dialog"><span class="home-film-thumb"><img src="/images/editorial/workshop-film.webp" width="600" height="337" alt="" loading="lazy"><span aria-hidden="true">&#9654;</span></span><span><strong>Nuobo in real life</strong><small>Watch the product film</small></span><span aria-hidden="true">&nearr;</span></button>
-      </div>
-      <div class="world-map-panel">
-        <div class="world-map-heading"><span>Our global markets</span><button type="button" id="global-globe-toggle" class="world-map-toggle" aria-pressed="false">Pause globe</button></div>
-        <div class="world-market-tabs" role="group" aria-label="View export markets"><button type="button" data-globe-region="asia" aria-pressed="true">Asia &amp; Middle East</button><button type="button" data-globe-region="europe" aria-pressed="false">Europe</button><button type="button" data-globe-region="america" aria-pressed="false">North America</button></div>
-        <div class="world-globe-wrap">
-          <canvas id="nuobo-globe-canvas" width="900" height="650" role="img" aria-label="Interactive globe showing Yiwu and Nuobo's principal export markets"></canvas>
-          <div id="nuobo-globe-labels" class="world-globe-labels" aria-hidden="true"></div>
-          <div class="world-globe-fallback"><img src="/images/globe/world-markets.svg" alt="World map with Yiwu and Nuobo's principal export regions"></div>
-          <div class="world-globe-caption"><span><i class="world-key-dot world-key-origin"></i> Yiwu / production</span><span><i class="world-key-dot"></i> Illustrative market routes</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="world-wave-band"><canvas class="world-wave-canvas" id="nuobo-wave-canvas" aria-hidden="true"></canvas><button type="button" id="global-wave-toggle" class="world-map-toggle" aria-pressed="false">Pause wave</button></div>
-  </section>
-
-  <section class="home-custom" aria-labelledby="home-custom-title"><div class="container">
-    <div class="home-custom-heading"><div><p class="eyebrow">Your idea / Our expertise</p><h2 id="home-custom-title">Make it yours.</h2></div><p>From an initial sketch to your finished collection. Custom shapes, artwork, and packaging for your market.</p><a href="/inquiry" class="text-link">Start a custom project <span aria-hidden="true">&nearr;</span></a></div>
-    <ol class="home-custom-steps"><li><span>01 / Brief</span><h3>Share your concept</h3><p>Send your holiday theme, artwork, target size, quantity, and delivery destination.</p></li><li><span>02 / Design</span><h3>Refine the details</h3><p>Discuss the 3D shape, printed graphics, materials, and packaging with our team.</p></li><li><span>03 / Approval</span><h3>Confirm your sample</h3><p>Review the agreed design and sample before confirming production requirements.</p></li><li><span>04 / Delivery</span><h3>Ready for your market</h3><p>Production, inflation checks, packing, and shipment planning for your order.</p></li></ol>
-    <div class="home-buyer-paths"><div><h3>Buying for yourself?</h3><p>Explore available products and add your favorites to the cart.</p><a href="/products" class="text-link">Shop products <span aria-hidden="true">&rarr;</span></a></div><div><h3>Sourcing for your business?</h3><p>Select multiple products and quantities to request pricing, MOQ, and lead times.</p><a href="/inquiry" class="text-link">Wholesale inquiry <span aria-hidden="true">&rarr;</span></a></div><a href="/faq" class="home-faq-link">Ordering &amp; shipping FAQ <span aria-hidden="true">&nearr;</span></a></div>
-  </div></section>
-
-  <dialog id="home-film-dialog" class="home-film-dialog" aria-labelledby="home-film-title"><div class="home-film-dialog-heading"><h2 id="home-film-title">Nuobo / Product film</h2><button type="button" data-film-close aria-label="Close product film">&times;</button></div><video controls preload="none" playsinline poster="/images/company/video-display-poster.png" aria-label="Nuobo inflatable product display video"><source src="/videos/nuobo-product-display.mp4" type="video/mp4"></video></dialog>
-</main><footer th:replace="~{layout::footer}"></footer>
-</div></body></html>
+<main>
+<section class="showcase" aria-label="Nuobo collections" aria-roledescription="carousel">
+ <div class="hero" data-theme="0">
+  <div class="air-landscape" aria-hidden="true"><div class="air-season"></div></div>
+  <div class="hero-body">
+   <div class="artwork">
+    <div class="art-aura"></div>
+    <img id="banner" src="/images/nuobo-v2/products/334.webp" width="1200" height="1200" alt="Nuobo Candy Cane Santa inflatable" fetchpriority="high">
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <canvas class="ground-light" aria-hidden="true"></canvas>
+    <canvas class="sculpture" aria-hidden="true"></canvas>
+    <canvas class="silk-light" aria-hidden="true"></canvas>
+    <button class="turn-reset" type="button" aria-label="Reset rotation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .7 6M4 4v6h6"/></svg>Reset</button>
+    <div class="turn-hint" aria-hidden="true"><svg viewBox="0 0 30 20"><path d="M20 5Q28 6 28 10Q28 15 15 15Q2 15 2 10Q2 6 11 5M17 11l4 4-4 4"/></svg>360°<span>Drag to rotate</span></div>
+   </div>
+   <div class="copy" aria-live="polite">
+    <div class="season-name"><span>Nuobo</span> <span id="seasonName">Christmas collection</span></div>
+    <h1><span id="first">Holiday</span><br><span id="second">Inflatables</span><span class="fullstop" aria-hidden="true">.</span></h1>
+    <p id="subtitle">Custom Christmas and Halloween displays for retailers, importers and event teams worldwide.</p>
+    <div class="actions"><a class="btn red" href="/products" id="explore">Explore products</a><button class="play" data-action="video"><i><svg><use href="#play"/></svg></i>Watch film</button></div>
+   </div>
+  </div>
+  <div class="sequence-line" aria-hidden="true"></div><div class="deck-end">
+   <div class="slide-pick" role="group" aria-label="Select a collection">
+    <button data-slide="0" aria-label="Holiday inflatables" aria-pressed="true">Christmas</button>
+    <button data-slide="1" aria-label="Halloween inflatables" aria-pressed="false">Halloween</button>
+    <button data-slide="2" aria-label="Custom inflatables" aria-pressed="false">Custom</button>
+    <span class="slide-label" id="tag" hidden>Christmas</span>
+   </div>
+   <a href="#collections" class="discover"><i></i><span class="default-caption">Scroll to explore</span><span class="orbit-caption">Scroll to explore</span></a>
+  </div>
+ </div>
+</section>
+<section id="collections" class="ed-displays wrap">
+<div class="ed-heading"><div><span class="ed-label">Seasonal collections</span><h2>Shop the display</h2></div><div id="ed-tabs" role="group" aria-label="Display ideas"></div></div>
+<div id="ed-stage"></div>
+<div class="ed-ranges"><a href="/category/christmas">Christmas <small id="xcount"></small></a><a href="/category/halloween">Halloween <small id="hcount"></small></a><a href="#custom">Custom design ↗</a></div>
+</section>
+<section class="wrap collection" id="products">
+<div class="row"><div><span class="ed-label">The Nuobo selection</span><h2 id="collectionTitle">Featured products</h2></div>
+<div class="filters" role="group" aria-label="Product category"><button data-kind="All" aria-pressed="true">All</button><button data-kind="Christmas" aria-pressed="false">Christmas</button><button data-kind="Halloween" aria-pressed="false">Halloween</button></div></div>
+<div id="finder" hidden><label class="field"><svg><use href="#search"/></svg><input type="search" placeholder="Search by model, design or size" aria-label="Search catalog" id="query"></label><label class="select"><select id="height" aria-label="Filter by height"><option value="">All heights</option><option value="low">Under 1.8 m</option><option value="mid">1.8 to 2.4 m</option><option value="high">Over 2.4 m</option></select><svg><use href="#chev"/></svg></label><span id="total" aria-live="polite"></span></div>
+<template id="publishedProducts">
+<i th:each="p : ${@productService.getAllPublished()}" th:attr="data-id=${p.id},data-model=${p.model},data-size=${p.sizeInfo},data-kind=${p.category},data-name=${p.nameEn},data-price=${#numbers.formatDecimal(p.displayPrice,1,2,'POINT')},data-stock=${p.stock},data-photo=${p.id > 355 and p.images != null and p.images.size() > 0 ? p.images[0].imagePath : ''}"></i>
+</template>
+<noscript><a href="/products">Browse the full product catalog</a></noscript><div class="grid" id="grid"></div><div class="more" id="more"></div>
+</section>
+<section id="global" aria-labelledby="global-title">
+ <div class="wrap world-inside">
+  <div class="dispatch" id="about">
+   <h2 id="global-title">Made in Yiwu.<br>Shipped worldwide.</h2>
+   <p>We work with retailers and importers across North America, Europe, Southeast Asia and the Middle East.</p>
+   <div class="market-pick" aria-label="Focus on a region" role="group">
+    <button data-region="0" aria-pressed="false">North America</button><button data-region="1" aria-pressed="true">Europe</button><button data-region="2" aria-pressed="false">Southeast Asia</button><button data-region="3" aria-pressed="false">Middle East</button>
+   </div>
+   <div class="nb-inline"><a class="plain-link" href="/about">About Nuobo</a><a class="plain-link" href="/contact">Discuss shipping</a></div>
+  </div>
+  <div class="world-visual"><canvas id="world" role="img" aria-label="Globe showing Nuobo’s export regions from Yiwu"></canvas><img hidden src="/images/globe/world-markets.svg" alt="Nuobo’s export markets"><small>Illustrative export routes</small></div>
+ </div>
+</section>
+<section id="custom" class="process">
+ <div class="wrap"><span class="ed-label">OEM &amp; ODM studio</span><h2>Custom manufacturing</h2>
+  <div class="process-layout">
+   <figure class="work-photo"><img src="/images/nuobo-signature-261213/studio.webp" alt="Illustration of holiday fabric being sewn" loading="lazy" id="processImage"><figcaption id="ed-caption">01 / 03　Pattern &amp; sample</figcaption></figure>
+   <div class="process-body">
+    <details open><summary>Custom design</summary><p>Send your sketch, dimensions and target quantity. Our designers turn the artwork into a 3D pattern and prepare a sample for your approval.</p></details>
+    <details><summary>Manufacturing</summary><p>We use heat transfer printing to apply the artwork, then cut and sew each panel to create the inflatable shape.</p></details>
+    <details><summary>Quality control</summary><p>Our team checks the material, tests inflation and inspects the packaging before shipment. We confirm plug type, carton dimensions and labeling with you.</p></details>
+    <a class="btn red nb-start" href="/inquiry?project=custom">Start a custom project</a>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="wrap split faq" id="faq"><div><span class="ed-label">Buyer guide</span><h2>Ordering &amp; shipping</h2><p>From your first sample to the final delivery, plan your order with our sales team.</p><a class="plain-link" href="/faq">All buyer questions</a></div>
+<div><details><summary>Can I order a sample or a small quantity?</summary><p>Trial orders are usually available for in-stock designs. Add the models you like to your inquiry bag and request minimum quantities and sample pricing.</p></details>
+<details><summary>What should I include in my quote request?</summary><p>Include your models, quantities, destination and delivery date. For custom work, describe any artwork, color or packaging changes.</p></details>
+<details><summary>Do the inflatables come with a blower?</summary><p>Most models include a fan or blower. Please confirm voltage and plug type for your market with our team.</p></details>
+<details><summary>How much does shipping cost?</summary><p>Freight depends on carton dimensions, quantity and destination. Share your city and postal code for an estimate.</p></details>
+</div></section>
+</main>
+<footer th:replace="~{layout::footer}"></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="modal-top"><h2 id="modalTitle"></h2><button class="icon" data-action="close" aria-label="Close"><svg><use href="#close"/></svg></button></div><div id="panel"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

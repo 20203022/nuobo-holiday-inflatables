@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('优惠券')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('优惠券')}"></head>
+<body class="view-coupons">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('coupons')"></div>
-    <main class="admin-main admin-main-refresh">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('coupons')}"></div>
+    <main id="workspace" class="admin-main admin-main-refresh">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <p class="eyebrow">Coupons</p>
                 <h1>优惠券</h1>

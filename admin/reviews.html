@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('评论管理')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('评论管理')}"></head>
+<body class="view-reviews">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('reviews')"></div>
-    <main class="admin-main admin-main-refresh">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('reviews')}"></div>
+    <main id="workspace" class="admin-main admin-main-refresh">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <p class="eyebrow">Reviews</p>
                 <h1>评论管理</h1>
@@ -24,8 +24,8 @@
                 <table class="table admin-data-table">
                     <thead><tr><th>产品</th><th>用户</th><th>评分</th><th>内容</th><th>日期</th><th>审核</th><th>回复状态</th><th>操作</th></tr></thead>
                     <tbody>
-                    <tr th:each="r : ${reviews}">
-                        <td th:text="${r.product.nameCn != null && !#strings.isEmpty(r.product.nameCn) ? r.product.nameCn : r.product.nameEn}">产品</td>
+                    <tr th:each="r : ${reviews}" th:attr="data-review=${r.id}">
+                        <td th:text="${r.product.nameEn}">产品</td>
                         <td th:text="${r.user != null ? r.user.name : r.guestName}">用户</td>
                         <td><span class="admin-stars" th:text="${r.rating} + '/5'">5/5</span></td>
                         <td class="admin-message-text" th:text="${r.content}">内容</td>

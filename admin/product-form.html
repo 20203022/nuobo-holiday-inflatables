@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('产品编辑')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('产品编辑')}"></head>
+<body class="view-product-form">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('products')"></div>
-    <main class="admin-main admin-main-refresh">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('products')}"></div>
+    <main id="workspace" class="admin-main admin-main-refresh">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <a href="/admin/products" class="back-link">&#8592; 返回产品列表</a>
                 <p class="eyebrow">Product Editor</p>
@@ -13,7 +13,7 @@
                 <p>维护产品资料、外贸卖点、SEO 内容、库存价格和展示图片。</p>
             </div>
             <div class="admin-head-actions">
-                <a th:if="${product.id != null}" th:href="@{/product/{id}(id=${product.id})}" target="_blank" class="btn btn-outline btn-sm">预览前台</a>
+                <a th:if="${product.id != null}" th:href="@{/product/{id}(id=${product.id})}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">预览前台</a>
                 <button type="submit" form="productSaveForm" class="btn btn-gold btn-sm">保存产品</button>
             </div>
         </div>
@@ -21,7 +21,7 @@
         <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
 
         <div class="product-editor-layout">
-            <form id="productSaveForm" method="post" action="/admin/products/save" enctype="multipart/form-data" class="product-editor-main">
+            <form id="productSaveForm" method="post" th:action="@{/admin/products/save}" enctype="multipart/form-data" class="product-editor-main">
                 <input type="hidden" name="id" th:value="${product.id}">
 
                 <section class="admin-card product-edit-section">
@@ -31,19 +31,19 @@
                             <p>名称、型号和分类会直接影响前台展示、搜索和采购沟通。</p>
                         </div>
                         <label class="admin-switch">
-                            <input type="checkbox" name="published" value="true" th:checked="${product.published}">
+                            <input type="hidden" name="_published" value="on"><input type="checkbox" name="published" value="true" th:checked="${product.published}">
                             <span></span>
                             上架显示
                         </label>
                     </div>
                     <div class="admin-form-grid two">
                         <div>
-                            <label class="form-label">中文名称</label>
+                            <label class="form-label">中文名称（内部参考）</label>
                             <input type="text" name="nameCn" class="input" th:value="${product.nameCn}" required placeholder="例如：圣诞充气拱门">
                         </div>
                         <div>
-                            <label class="form-label">英文名称</label>
-                            <input type="text" name="nameEn" class="input" th:value="${product.nameEn}" required placeholder="Christmas Inflatable Arch">
+                            <label class="form-label">统一英文名称（官网、搜索、询盘）</label>
+                            <input type="text" name="nameEn" maxlength="255" class="input" th:value="${product.nameEn}" required placeholder="Christmas Inflatable Arch">
                         </div>
                         <div>
                             <label class="form-label">产品型号</label>
@@ -156,7 +156,7 @@
 
             <aside class="product-editor-side">
                 <section class="admin-card product-summary-card">
-                    <h3 class="admin-card-title">编辑摘要</h3>
+                    <h3 class="admin-card-title">商品预览</h3><div class="preview"><img th:if="${product.images!=null and !#lists.isEmpty(product.images)}" th:src="${product.images[0].imagePath}" alt="产品主图"><i th:if="${product.images==null or #lists.isEmpty(product.images)}" data-i="products"></i></div><b id="liveName"></b><small id="liveModel"></small>
                     <div class="summary-rows">
                         <div><span>当前售价</span><strong data-product-summary-price>$0.00</strong></div>
                         <div><span>库存状态</span><strong data-product-summary-stock>0 件</strong></div>
@@ -169,7 +169,7 @@
                     <p class="admin-muted" th:if="${product.images == null || product.images.isEmpty()}">暂无图片，保存上传后会显示在这里。</p>
                     <div class="managed-image-grid" th:if="${product.images != null && !product.images.isEmpty()}">
                         <article class="managed-image" th:each="img, iter : ${product.images}">
-                            <img th:src="${img.imagePath}" alt="">
+                            <img loading="lazy" th:src="${img.imagePath}" alt="">
                             <div class="managed-image-meta">
                                 <span th:text="${img.primaryImage || iter.index == 0} ? '主图' : '展示图'">主图</span>
                                 <div>

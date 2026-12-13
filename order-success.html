@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout::head('Order Success')"></head>
+<body class="bg-dark text-white">
+<div id="app" class="min-h-screen flex flex-col">
+    <header th:replace="layout::navbar"></header>
+    <main class="flex-1">
+        <section class="section">
+            <div class="container" style="max-width:640px;">
+                <div class="profile-card fade-in text-center">
+                    <div class="py-4">
+                        <div class="text-6xl mb-4">馃帀</div>
+                    <h1 class="text-3xl mb-2" th:text="${pendingPayment} ? 'Payment Pending' : #{order.success.title}">Order Placed!</h1>
+                    <p class="text-gray-500 mb-2" th:text="${pendingPayment} ? 'Your order has been created. We will confirm it after the verified payment notification is received.' : #{order.success.text}">Thank you!</p>
+                    <p class="text-gold mb-6" th:if="${orderNo}" th:text="'Order: ' + ${orderNo}">Order: NUOBO-20260101-0001</p>
+                    <a href="/" class="btn btn-gold" th:text="#{order.success.continue}">Continue Shopping</a>
+                </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer th:replace="layout::footer"></footer>
+</div>
+</body>
+</html>

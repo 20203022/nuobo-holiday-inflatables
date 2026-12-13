@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout::head('Edit Order')"></head>
+<body class="bg-dark text-white">
+<div id="app" class="min-h-screen flex flex-col">
+    <header th:replace="layout::navbar"></header>
+    <main class="flex-1">
+        <section class="section account-page">
+            <div class="container"><div class="hub-top"><a href="/account" class="hub-home">Buyer center</a>
+ <a href="/account/notifications" class="hub-bell" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 20a2 2 0 0 0 4 0"/></svg><span>Notifications</span><b hidden data-unread></b></a>
+ <form th:action="@{/logout}" method="post" class="hub-logout"><button type="submit"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>Log out</button></form></div></div><div class="container ed-desk"><aside class="ed-rail"><a class="ed-buyer" href="/account"><i data-glyph="user"></i>Buyer center</a><nav aria-label="Buyer center"><a href="/account"><i data-glyph="grid"></i>Overview</a><a href="/account/notifications"><i data-glyph="mail"></i>Notifications</a><a href="/account/orders" aria-current="page"><i data-glyph="box"></i>My orders</a><a href="/account/tracking"><i data-glyph="world"></i>Order tracking</a><a href="/account/lists"><i data-glyph="list"></i>Buying lists</a><a href="/account/saved"><i data-glyph="heart"></i>Favorites</a><a href="/account/inquiries"><i data-glyph="pen"></i>My inquiries</a><a href="/account/service"><i data-glyph="help"></i>After-sales</a><a href="/account/addresses"><i data-glyph="pin"></i>Address book</a><a href="/account/profile"><i data-glyph="user"></i>Profile</a><a href="/account/password"><i data-glyph="shield"></i>Password</a></nav><a href="/contact"><i data-glyph="mail"></i>Contact sales</a></aside><div class="ed-content">
+                <div class="account-header-row fade-in">
+                    <a th:href="@{'/account/orders/' + ${order.id}}" class="back-link">&#8592; Back to Order</a>
+                    <div class="account-title-row">
+                        <div>
+                            <p class="eyebrow" th:text="'Order: ' + ${order.orderNo}">Order</p>
+                            <h1 class="page-title">Edit Shipping Address</h1>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card fade-in">
+                    <form method="post" th:action="@{'/account/orders/' + ${order.id} + '/edit'}" class="profile-form"><div id="use-book"></div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" name="shippingName" class="input" th:value="${order.shippingName}" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" name="shippingPhone" class="input" th:value="${order.shippingPhone}" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address</label>
+                            <input type="text" name="shippingAddress" class="input" th:value="${order.shippingAddress}" required>
+                        </div>
+                        <div class="form-row form-row-3">
+                            <div class="form-group">
+                                <label class="form-label">City</label>
+                                <input type="text" name="shippingCity" class="input" th:value="${order.shippingCity}" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">State</label>
+                                <input type="text" name="shippingState" class="input" th:value="${order.shippingState}" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ZIP</label>
+                                <input type="text" name="shippingZip" class="input" th:value="${order.shippingZip}" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-gold w-full">Save Changes</button>
+                    </form>
+                </div>
+            </div></div></section>
+    </main>
+    <footer th:replace="layout::footer"></footer>
+</div>
+</body>
+</html>

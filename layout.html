@@ -21,58 +21,41 @@
     <meta name="twitter:image" th:content="${pageImage}">
     <meta name="_csrf" th:content="${_csrf?.token}">
     <meta name="_csrf_header" th:content="${_csrf?.headerName}">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202605282010">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=nuobo-original">
     <link rel="stylesheet" href="/css/style.css?v=20261013-editorial-v3">
-    <link rel="stylesheet" href="/css/global-effects.css?v=20261013-globe-v1">
     <link rel="stylesheet" href="/css/admin.css?v=20261013-auth-nav-v1">
     <link rel="stylesheet" href="/css/vendor/ui-runtime.css?v=20261013-compact-v1">
-    <link rel="stylesheet" href="/css/home-compact.css?v=20261013-compact-v1">
-    <link rel="stylesheet" href="/css/three-experience.css?v=20261013-three-v1">
-    <link rel="stylesheet" href="/css/home-expanded.css?v=20261013-auth-nav-v1">
     <link rel="stylesheet" href="/css/search-upgrade.css?v=20261014-search-v1">
     <link rel="stylesheet" href="/css/product-readiness.css?v=20261014-product-v1">
     <link rel="stylesheet" href="/css/trust-upgrade.css?v=20261014-trust-v1">
     <link rel="stylesheet" href="/css/performance-upgrade.css?v=20261014-perf-v1">
-    <script async src="/js/main.js?v=20261014-perf-v3"></script>
-</head>
+    <link rel="preload" href="/images/nuobo-v2/media/jakarta.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/images/nb-store-261213/store.css"><script defer src="/images/nuobo-shop-1213/store.js"></script><script defer src="/images/nuobo-unified-1213/common.js"></script>
+<link rel="stylesheet" href="/images/nuobo-global-v5/global.css"><script src="/images/nuobo-global-v5/experience.js" defer></script><link rel="stylesheet" href="/images/nuobo-unified-1213/design.css"><script defer src="/images/nuobo-unified-1213/ui.js"></script><link rel="stylesheet" href="/images/nuobo-air-1213/daylight.css"><link rel="stylesheet" href="/images/nuobo-edit-1213/edit.css"><script defer src="/images/nuobo-edit-1213/edit.js"></script><th:block th:if="${currentUser != null}"><link rel="stylesheet" href="/images/nuobo-buyer-1213/hub.css"><script defer src="/images/nuobo-buyer-1213/hub.js"></script></th:block><link rel="stylesheet" href="/images/nuobo-shop-1213/shop.css"><script defer src="/images/nuobo-shop-1213/shop.js"></script></head>
 <body>
-<header th:fragment="navbar" class="site-header">
-    <div class="service-strip"><div class="container service-strip-inner"><span>Factory-direct holiday inflatables</span><span>OEM / ODM support</span><span>Export-ready packing</span><a href="/inquiry">Send a bulk inquiry <span aria-hidden="true">&rarr;</span></a></div></div>
-    <div class="container nav-wrap">
-        <a href="/" class="brand" aria-label="Nuobo home"><img src="/images/logo.svg?v=202605282010" alt="nuobo" width="132" height="42"></a>
-        <nav class="desktop-nav" aria-label="Primary navigation">
-            <a href="/" th:classappend="${currentPage == 'home'} ? ' active' : ''">Home</a>
-            <a href="/products" th:classappend="${currentPage == 'products' || currentPage == 'search'} ? ' active' : ''">Products</a>
-            <a href="/category/christmas" th:classappend="${currentPage == 'christmas'} ? ' active' : ''">Christmas</a>
-            <a href="/category/halloween" th:classappend="${currentPage == 'halloween'} ? ' active' : ''">Halloween</a>
-            <a href="/about" th:classappend="${currentPage == 'about'} ? ' active' : ''">About</a>
-            <a href="/contact" th:classappend="${currentPage == 'contact'} ? ' active' : ''">Contact</a>
-            <a href="/inquiry" class="nav-inquiry" th:classappend="${currentPage == 'inquiry'} ? ' active' : ''">Wholesale <span id="inquiryNavCount" class="nav-count nav-count-blue" hidden>0</span></a>
-        </nav>
-        <div class="nav-tools">
-            <a class="nav-tool" href="/search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></a>
-            <a class="nav-tool nav-cart" href="/cart" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2 11h9l3-8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span id="cartCount" class="nav-count" th:text="${session.cart?.size() ?: 0}">0</span></a>
-            <a href="/login" class="nav-login" sec:authorize="!isAuthenticated()">Log in</a>
-            <a href="/account" class="nav-login" sec:authorize="isAuthenticated()">Account</a>
-            <a href="/admin/dashboard" class="nav-login nav-admin" sec:authorize="hasRole('ADMIN')" aria-label="Admin dashboard">Admin</a>
-            <form class="nav-logout" method="post" th:action="@{/logout}" sec:authorize="isAuthenticated()"><input type="hidden" name="_csrf" th:value="${_csrf?.token}"><button type="submit">Log out</button></form>
-        </div>
-        <button class="menu-toggle" id="hamburger" type="button" aria-label="Open navigation" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-    <nav id="mobileMenu" class="mobile-nav" aria-label="Mobile navigation">
-        <a href="/">Home</a><a href="/products">Products</a><a href="/category/christmas">Christmas</a><a href="/category/halloween">Halloween</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/inquiry">Wholesale inquiry</a><a href="/cart">Cart <span th:text="${session.cart?.size() ?: 0}">0</span></a><a href="/login" sec:authorize="!isAuthenticated()">Log in</a><a href="/account" sec:authorize="isAuthenticated()">Account</a>
-        <a href="/admin/dashboard" sec:authorize="hasRole('ADMIN')">Admin</a><form class="nav-logout" method="post" th:action="@{/logout}" sec:authorize="isAuthenticated()"><input type="hidden" name="_csrf" th:value="${_csrf?.token}"><button type="submit">Log out</button></form>
-    </nav>
-    <div id="nuobo-el-root" aria-live="polite"></div>
-</header>
-<footer th:fragment="footer" class="site-footer">
-    <div class="container footer-grid">
-        <div class="footer-brand"><img src="/images/logo.svg?v=202605282010" alt="nuobo" width="132" height="42"><p>Wholesale holiday inflatables for retailers, importers, events, and online sellers.</p><a class="footer-cta" href="/inquiry">Start a bulk inquiry <span aria-hidden="true">&rarr;</span></a></div>
-        <div><h3>Explore</h3><a href="/products">All products</a><a href="/category/christmas">Christmas</a><a href="/category/halloween">Halloween</a><a href="/about">About Nuobo</a></div>
-        <div><h3>Support</h3><a href="/contact">Contact sales</a><a href="/faq">Wholesale FAQ</a><a href="/privacy">Privacy policy</a><a href="/return-policy">Return policy</a></div>
-        <div class="footer-note"><span class="footer-label">Built for international buyers</span><p>3D design, production, quality control, and export support from Yiwu, China.</p><div class="footer-badges"><span>OEM / ODM</span><span>QC checked</span><span>Global shipping</span></div></div>
-    </div>
-    <div class="container footer-bottom"><span>&copy; 2026 Nuobo. All rights reserved.</span><span>Holiday decoration supply made clearer.</span></div>
-</footer>
-</body>
-</html>
+<header class="nb-top" th:fragment="navbar">
+<div class="nb-line">
+<a class="nb-logo" href="/" aria-label="Nuobo home"><img class="original-brand" src="/images/logo.svg" width="248" height="64" alt="Nuobo Holiday Inflatables"></a>
+<nav id="nav" aria-label="Main navigation">
+
+<div class="nb-drop"><button id="categoryButton" th:classappend="${currentPage=='product' or currentPage=='products' or currentPage=='christmas' or currentPage=='halloween' or currentPage=='search'} ? 'current' : ''" aria-expanded="false" aria-controls="categories">Products <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="categories" hidden><a href="/products">All products</a><a href="/category/christmas">Christmas inflatables</a><a href="/category/halloween">Halloween inflatables</a></div></div>
+<a href="/#custom">Customization</a><a href="/about" th:classappend="${currentPage=='about'} ? 'current' : ''">About</a><a href="/contact" th:classappend="${currentPage=='contact'} ? 'current' : ''">Contact</a>
+<a class="nb-menuonly" href="/inquiry">My inquiry</a><a class="nb-menuonly" href="/account">My account</a><a class="nb-menuonly" sec:authorize="hasRole('ADMIN')" href="/admin/dashboard">Admin Dashboard</a>
+</nav>
+<div class="nb-tools">
+<a class="nb-ico" href="/account" aria-label="Buyer account" sec:authorize="isAuthenticated()"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg></a><a class="nb-ico" href="/login" aria-label="Log in" sec:authorize="!isAuthenticated()"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg></a>
+<a class="nb-ico" href="/search" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.5"/><path d="m16 16 5.2 5.2"/></svg></a>
+<a class="nb-ico" href="/cart" aria-label="Shopping cart"><svg viewBox="0 0 24 24"><path d="M2 4h3l2.4 12H19l2.5-9H6"/><circle cx="9" cy="20" r="1.15"/><circle cx="18" cy="20" r="1.15"/></svg><span class="nb-count" th:if="${session.cart!=null and !session.cart.isEmpty()}" th:text="${session.cart.size()}"></span></a>
+<a class="nb-quote" href="/inquiry"><span class="nb-wide">Get a quote</span><span class="nb-short">Quote</span><span class="nb-wh" th:id="${currentPage=='home'?'count':'inquiryNavCount'}" hidden>0</span></a>
+<button id="menu" class="nb-ico" aria-expanded="false" aria-label="Menu" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></div></header>
+<footer class="nb-foot" id="contact" th:fragment="footer">
+<div class="nb-foot-in"><div class="nb-links">
+<div><a class="nb-logo" href="/" aria-label="Nuobo"><img class="original-brand" src="/images/logo.svg" width="248" height="64" alt="Nuobo Holiday Inflatables"></a><p>Holiday inflatables<br>Yiwu, Zhejiang, China</p></div>
+<div><h3>Collections</h3><a href="/products">All products</a><a href="/category/christmas">Christmas</a><a href="/category/halloween">Halloween</a><a href="/#custom">Customization</a></div>
+<div><h3>Buyer services</h3><a href="/faq">Wholesale FAQ</a><a href="/account">My account</a><a href="/cart">Shopping cart</a><a href="/inquiry">My inquiry</a><a sec:authorize="hasRole('ADMIN')" href="/admin/dashboard">Admin Dashboard</a><form sec:authorize="isAuthenticated()" method="post" th:action="@{/logout}"><button type="submit">Log out</button></form></div>
+<div><h3>Contact us</h3><a href="mailto:wind1112@foxmail.com">wind1112@foxmail.com</a><a href="tel:+8618606560875">+86 186 0656 0875</a><p>Mon–Sat, 9 am–6 pm (GMT+8)</p><a href="/contact">Contact sales</a></div>
+</div><div class="nb-legal"><span>© 2026 Nuobo. All rights reserved.</span><a href="/privacy">Privacy Policy</a><a href="/return-policy">Return Policy</a></div></div></footer>
+
+
+</body></html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout::head('My inquiries')"></head>
+<body class="bg-dark text-white">
+<div id="app" class="min-h-screen flex flex-col">
+    <header th:replace="layout::navbar"></header>
+    <main class="flex-1">
+        <section class="section account-page">
+            <div class="container"><div class="hub-top"><a href="/account" class="hub-home">Buyer center</a>
+ <a href="/account/notifications" class="hub-bell" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 20a2 2 0 0 0 4 0"/></svg><span>Notifications</span><b hidden data-unread></b></a>
+ <form th:action="@{/logout}" method="post" class="hub-logout"><button type="submit"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>Log out</button></form></div></div><div class="container ed-desk"><aside class="ed-rail"><a class="ed-buyer" href="/account"><i data-glyph="user"></i>Buyer center</a><nav aria-label="Buyer center"><a href="/account"><i data-glyph="grid"></i>Overview</a><a href="/account/notifications"><i data-glyph="mail"></i>Notifications</a><a href="/account/orders"><i data-glyph="box"></i>My orders</a><a href="/account/tracking"><i data-glyph="world"></i>Order tracking</a><a href="/account/lists"><i data-glyph="list"></i>Buying lists</a><a href="/account/saved"><i data-glyph="heart"></i>Favorites</a><a href="/account/inquiries" aria-current="page"><i data-glyph="pen"></i>My inquiries</a><a href="/account/service"><i data-glyph="help"></i>After-sales</a><a href="/account/addresses"><i data-glyph="pin"></i>Address book</a><a href="/account/profile"><i data-glyph="user"></i>Profile</a><a href="/account/password"><i data-glyph="shield"></i>Password</a></nav><a href="/contact"><i data-glyph="mail"></i>Contact sales</a></aside><div class="ed-content"><div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+ <div id="buyer-hub"><h1>My inquiries</h1><p class="hub-loading" role="status">Loading your account…</p><noscript>Enable JavaScript to manage your account.</noscript></div></div></div></section>
+    </main>
+    <footer th:replace="layout::footer"></footer>
+</div>
+</body>
+</html>

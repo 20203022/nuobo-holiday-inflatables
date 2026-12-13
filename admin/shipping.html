@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('运费设置')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('运费设置')}"></head>
+<body class="view-shipping">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('shipping')"></div>
-    <main class="admin-main admin-main-refresh">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('shipping')}"></div>
+    <main id="workspace" class="admin-main admin-main-refresh">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <p class="eyebrow">Shipping</p>
                 <h1>运费设置</h1>
@@ -14,7 +14,7 @@
         </div>
         <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
         <div class="admin-card admin-form-card">
-            <form method="post" action="/admin/shipping" class="admin-stacked-form">
+            <form method="post" th:action="@{/admin/shipping}" class="admin-stacked-form">
                 <div class="admin-form-grid two">
                     <div>
                         <label class="form-label">默认运费（美元）</label>

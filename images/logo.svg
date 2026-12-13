@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 64" width="248" height="64" role="img" aria-label="nuobo">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="5%" x2="100%" y2="95%">
+      <stop offset="0%" stop-color="#fff7ca"/>
+      <stop offset="18%" stop-color="#e7c467"/>
+      <stop offset="42%" stop-color="#9f7330"/>
+      <stop offset="62%" stop-color="#f7df92"/>
+      <stop offset="82%" stop-color="#c39643"/>
+      <stop offset="100%" stop-color="#6f4a1f"/>
+    </linearGradient>
+    <linearGradient id="softGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a5526"/>
+      <stop offset="12%" stop-color="#f6dfa2"/>
+      <stop offset="48%" stop-color="#c49340"/>
+      <stop offset="72%" stop-color="#fff1bc"/>
+      <stop offset="100%" stop-color="#8d652c"/>
+    </linearGradient>
+    <radialGradient id="seal" cx="32%" cy="18%" r="86%">
+      <stop offset="0%" stop-color="#2a2115"/>
+      <stop offset="55%" stop-color="#0d0b09"/>
+      <stop offset="100%" stop-color="#030303"/>
+    </radialGradient>
+    <filter id="luxGlow" x="-35%" y="-40%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#d2a24a" flood-opacity="0.28"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#fff3bd" flood-opacity="0.22"/>
+    </filter>
+    <filter id="innerShadow">
+      <feOffset dx="0" dy="1"/>
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <g filter="url(#luxGlow)">
+    <path d="M32 5.5 55.1 18.8v26.4L32 58.5 8.9 45.2V18.8L32 5.5Z" fill="url(#seal)" stroke="url(#gold)" stroke-width="1.7"/>
+    <path d="M32 11.4 50 21.8v20.4L32 52.6 14 42.2V21.8L32 11.4Z" fill="none" stroke="url(#softGold)" stroke-width="0.75" opacity="0.75"/>
+    <path d="M22.1 42V22h4.45l12.9 12.8V22h4.45v20h-4.45l-12.9-12.75V42h-4.45Z" fill="url(#gold)" filter="url(#innerShadow)"/>
+    <path d="M20 19.2h24" stroke="url(#softGold)" stroke-width="0.7" stroke-linecap="round" opacity="0.55"/>
+    <path d="M20 44.8h24" stroke="url(#softGold)" stroke-width="0.7" stroke-linecap="round" opacity="0.5"/>
+  </g>
+  <g filter="url(#luxGlow)">
+    <text x="75" y="39" font-family="Cinzel, 'Playfair Display', Georgia, serif" font-size="34" font-weight="700" letter-spacing="5.2" fill="url(#gold)">NUOBO</text>
+    <path d="M77 47.5H214" stroke="url(#softGold)" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+    <text x="78" y="57" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="3.2" fill="#b99048" opacity="0.9">HOLIDAY INFLATABLES</text>
+  </g>
+</svg>

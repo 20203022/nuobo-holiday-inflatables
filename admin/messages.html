@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('询盘线索')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('询盘线索')}"></head>
+<body class="view-messages">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('messages')"></div>
-    <main class="admin-main admin-main-refresh">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('messages')}"></div>
+    <main id="workspace" class="admin-main admin-main-refresh">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <p class="eyebrow">Lead CRM</p>
                 <h1>询盘线索</h1>
-                <p>统一管理联系表单、产品询盘、批量报价清单和 AI 客服留下的客户线索。</p>
+                <p>查看客户需求、记录报价进度和内部备注。</p>
             </div>
-            <div class="admin-head-actions">
+            <div class="admin-head-actions"><a class="btn btn-outline btn-sm" href="/admin/buyer-care">站内回复与售后</a>
                 <a href="/admin/messages" class="btn btn-outline btn-sm">全部线索</a>
                 <a href="/admin/messages?status=NEW" class="btn btn-gold btn-sm">新线索</a>
             </div>
         </div>
 
         <div class="stats-grid admin-mini-stats">
-            <div class="stat-card"><div class="stat-value" th:text="${#lists.size(messages)}">0</div><div class="stat-label">当前列表</div></div>
-            <div class="stat-card"><div class="stat-value" th:text="${newLeadCount}">0</div><div class="stat-label">新线索</div></div>
+            <div class="stat-card"><div class="stat-value" th:text="${#lists.size(messages)}">0</div><div class="stat-label">筛选结果</div></div>
+            <div class="stat-card"><div class="stat-value" th:text="${newLeadCount}">0</div><div class="stat-label">全部新线索</div></div>
             <div class="stat-card" th:classappend="${overdueLeadCount > 0} ? 'stat-danger' : ''"><div class="stat-value" th:text="${overdueLeadCount}">0</div><div class="stat-label">超过 24 小时未处理</div></div>
         </div>
 
@@ -46,7 +46,7 @@
                 <table class="table admin-data-table admin-lead-table">
                     <thead><tr><th>状态</th><th>客户</th><th>询价产品</th><th>联系方式</th><th>客户需求</th><th>来源</th><th>日期</th><th>操作</th></tr></thead>
                     <tbody>
-                    <tr th:each="m : ${messages}" th:classappend="${m.status == 'NEW' && m.createdAt.isBefore(T(java.time.LocalDateTime).now().minusHours(24))} ? 'admin-overdue-row' : (${!m.read} ? 'admin-unread-row' : '')">
+                    <tr th:each="m : ${messages}" th:classappend="${m.status == 'NEW' && m.createdAt.isBefore(#temporals.createNow().minusHours(24))} ? 'admin-overdue-row' : (${!m.read} ? 'admin-unread-row' : '')">
                         <td><span class="badge" th:classappend="${m.status == 'NEW'} ? 'badge-pending-payment' : 'badge-paid'" th:text="${m.status != null ? m.status : 'NEW'}">NEW</span></td>
                         <td>
                             <div class="admin-customer-cell">
@@ -57,12 +57,12 @@
                         </td>
                         <td>
                             <div class="admin-lead-product">
-                                <a th:if="${m.productId != null}" th:href="@{/product/{id}(id=${m.productId})}" class="admin-order-link admin-lead-model" target="_blank" th:text="${m.productModel != null && !#strings.isEmpty(m.productModel) ? m.productModel : '查看产品'}">产品型号</a>
+                                <a th:if="${m.productId != null}" th:href="@{/product/{id}(id=${m.productId})}" class="admin-order-link admin-lead-model" target="_blank" rel="noopener" th:text="${m.productModel != null && !#strings.isEmpty(m.productModel) ? m.productModel : '查看产品'}">产品型号</a>
                                 <span th:if="${m.productId != null}" th:text="'产品ID：' + ${m.productId}">产品ID</span>
                                 <strong th:if="${m.productId == null}" class="admin-lead-model" th:text="${m.productModel != null && !#strings.isEmpty(m.productModel) ? m.productModel : '普通咨询'}">普通咨询</strong>
                                 <span th:if="${m.productName != null && !#strings.isEmpty(m.productName)}" th:text="${m.productName}">产品名称</span>
                                 <span th:if="${m.inquiryQuantity != null}" th:text="'数量：' + ${m.inquiryQuantity}">数量</span>
-                                <a th:if="${m.pageUrl != null && !#strings.isEmpty(m.pageUrl)}" th:href="${m.pageUrl}" target="_blank">打开来源页面</a>
+                                <a th:if="${m.pageUrl != null and (#strings.startsWith(m.pageUrl,'https://nuobo.store/') or #strings.startsWith(m.pageUrl,'/product/'))}" th:href="${m.pageUrl}" target="_blank" rel="noopener">打开来源页面</a>
                             </div>
                         </td>
                         <td>
@@ -72,19 +72,19 @@
                             </div>
                         </td>
                         <td class="admin-message-text admin-lead-message"><span th:text="${m.message}">留言</span><small th:if="${m.internalNote}" th:text="'备注：' + ${m.internalNote}">备注</small></td>
-                        <td><span class="badge badge-pending-payment" th:text="${m.source != null && !#strings.isEmpty(m.source) ? m.source : 'CONTACT'}">CONTACT</span></td>
+                        <td class="data-source"><span class="badge badge-pending-payment" th:text="${m.source != null && !#strings.isEmpty(m.source) ? m.source : 'CONTACT'}">CONTACT</span></td>
                         <td class="text-gray-500" th:text="${#temporals.format(m.createdAt, 'yyyy-MM-dd HH:mm')}">日期</td>
                         <td>
                             <div class="admin-row-actions">
                                 <form method="post" th:action="@{/admin/messages/status/{id}(id=${m.id})}" class="admin-inline-form">
-                                    <select name="status" class="select">
+                                    <select aria-label="跟进状态" name="status" class="select">
                                         <option value="NEW" th:selected="${m.status == null || m.status == 'NEW'}">新线索</option>
                                         <option value="CONTACTED" th:selected="${m.status == 'CONTACTED'}">已联系</option>
                                         <option value="QUOTED" th:selected="${m.status == 'QUOTED'}">已报价</option>
                                         <option value="WON" th:selected="${m.status == 'WON'}">已成交</option>
                                         <option value="LOST" th:selected="${m.status == 'LOST'}">未成交</option>
                                     </select>
-                                    <input type="text" name="internalNote" class="input" placeholder="内部备注" th:value="${m.internalNote}">
+                                    <input type="text" name="internalNote" class="input" aria-label="内部备注" placeholder="内部备注" th:value="${m.internalNote}">
                                     <button type="submit" class="btn btn-outline btn-sm">保存</button>
                                 </form>
                                 <form th:if="${!m.read}" method="post" th:action="@{/admin/messages/read/{id}(id=${m.id})}">

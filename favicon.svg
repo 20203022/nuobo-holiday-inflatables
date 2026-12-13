@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="nuobo">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4c2"/>
+      <stop offset="45%" stop-color="#c2913f"/>
+      <stop offset="72%" stop-color="#ffe7a0"/>
+      <stop offset="100%" stop-color="#6f4a1f"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="30%" cy="18%" r="85%">
+      <stop offset="0%" stop-color="#2a2115"/>
+      <stop offset="58%" stop-color="#0c0a08"/>
+      <stop offset="100%" stop-color="#020202"/>
+    </radialGradient>
+  </defs>
+  <path d="M16 2.8 27.6 9.5v13L16 29.2 4.4 22.5v-13L16 2.8Z" fill="url(#bg)" stroke="url(#g)" stroke-width="1.25"/>
+  <path d="M10.5 22V10h2.75l7.5 7.55V10h2.75v12h-2.75l-7.5-7.55V22H10.5Z" fill="url(#g)"/>
+</svg>

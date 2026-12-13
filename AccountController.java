@@ -72,12 +72,6 @@ public class AccountController {
         User user = getUser(auth);
         user.setName(name);
         user.setPhone(phone);
-        user.setShippingAddress(shippingAddress);
-        user.setShippingCity(shippingCity);
-        user.setShippingState(shippingState);
-        user.setShippingZip(shippingZip);
-        user.setShippingCountry(shippingCountry);
-
         // Handle avatar upload
         if (avatarFile != null && !avatarFile.isEmpty()) {
             try {
@@ -116,21 +110,8 @@ public class AccountController {
     }
 
     @PostMapping("/addresses")
-    public String saveAddress(Authentication auth,
-                              @RequestParam String shippingName,
-                              @RequestParam String shippingPhone,
-                              @RequestParam String shippingAddress,
-                              @RequestParam String shippingCity,
-                              @RequestParam String shippingState,
-                              @RequestParam String shippingZip) {
-        User user = getUser(auth);
-        user.setName(shippingName);
-        user.setPhone(shippingPhone);
-        user.setShippingAddress(shippingAddress);
-        user.setShippingCity(shippingCity);
-        user.setShippingState(shippingState);
-        user.setShippingZip(shippingZip);
-        userService.updateUser(user);
+    public String addressRefresh(RedirectAttributes ra) {
+        ra.addFlashAttribute("error", "The address book has been upgraded. Please save your changes in the new form.");
         return "redirect:/account/addresses";
     }
 
@@ -143,11 +124,15 @@ public class AccountController {
     @PostMapping("/password")
     public String updatePassword(Authentication auth,
                                  @RequestParam(required = false) String currentPassword,
-                                 @RequestParam String newPassword,
+                                 @RequestParam String newPassword, @RequestParam String confirmPassword,
                                  RedirectAttributes ra) {
         User user = getUser(auth);
         if (!passwordEncoder.matches(currentPassword == null ? "" : currentPassword, user.getPassword())) {
             ra.addFlashAttribute("error", "Current password is incorrect");
+            return "redirect:/account/password";
+        }
+        if (!newPassword.equals(confirmPassword)) {
+            ra.addFlashAttribute("error", "The passwords do not match.");
             return "redirect:/account/password";
         }
         if (newPassword.length() < 8 || newPassword.length() > 64) {

@@ -1,27 +1,33 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<body>
-
-<div th:fragment="sidebar(activePage)">
-    <aside class="admin-sidebar">
-        <div class="admin-sidebar-header">
-            <h2 class="text-gold">nuobo 管理后台</h2>
-        </div>
-        <nav class="admin-nav">
-            <a th:classappend="${activePage == 'dashboard'} ? 'active' : ''" href="/admin/dashboard"><span class="admin-nav-icon">D</span><span class="admin-nav-label">仪表盘</span></a>
-            <a th:classappend="${activePage == 'orders'} ? 'active' : ''" href="/admin/orders"><span class="admin-nav-icon">O</span><span class="admin-nav-label">订单管理</span></a>
-            <a th:classappend="${activePage == 'products'} ? 'active' : ''" href="/admin/products"><span class="admin-nav-icon">P</span><span class="admin-nav-label">产品管理</span></a>
-            <a th:classappend="${activePage == 'coupons'} ? 'active' : ''" href="/admin/coupons"><span class="admin-nav-icon">%</span><span class="admin-nav-label">优惠券</span></a>
-            <a th:classappend="${activePage == 'reviews'} ? 'active' : ''" href="/admin/reviews"><span class="admin-nav-icon">R</span><span class="admin-nav-label">评论管理</span></a>
-            <a th:classappend="${activePage == 'messages'} ? 'active' : ''" href="/admin/messages"><span class="admin-nav-icon">@</span><span class="admin-nav-label">询盘线索</span></a>
-            <a th:classappend="${activePage == 'shipping'} ? 'active' : ''" href="/admin/shipping"><span class="admin-nav-icon">$</span><span class="admin-nav-label">运费设置</span></a>
-            <a th:classappend="${activePage == 'pages'} ? 'active' : ''" href="/admin/pages"><span class="admin-nav-icon">C</span><span class="admin-nav-label">内容管理</span></a>
-            <a th:classappend="${activePage == 'settings'} ? 'active' : ''" href="/admin/settings"><span class="admin-nav-icon">S</span><span class="admin-nav-label">网站设置</span></a>
-            <a th:classappend="${activePage == 'users'} ? 'active' : ''" href="/admin/users"><span class="admin-nav-icon">U</span><span class="admin-nav-label">用户管理</span></a>
-        </nav>
-        <div class="admin-sidebar-footer"><a href="/" class="admin-view-site">&#8592; 返回前台</a><form class="admin-logout" method="post" th:action="@{/logout}"><input type="hidden" name="_csrf" th:value="${_csrf?.token}"><button type="submit">退出登录</button></form></div>
-    </aside>
-</div>
-
-</body>
-</html>
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="_csrf" th:content="${_csrf?.token}"><meta name="_csrf_header" th:content="${_csrf?.headerName}">
+<title th:text="${title}+' · Nuobo 管理后台'">Nuobo</title>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/images/nuobo-admin-1213/desk.css">
+<script defer src="/images/nuobo-admin-1213/desk.js"></script><link rel="stylesheet" href="/images/nuobo-buyer-1213/hub.css"><script defer src="/images/nuobo-buyer-1213/hub.js"></script></head><body>
+<th:block th:fragment="sidebar(activePage)">
+<a href="#workspace" class="skip">跳到主内容</a>
+<button type="button" class="shade" aria-label="关闭菜单" tabindex="-1"></button>
+<aside class="rail" id="rail"><div class="brand"><a href="/admin/dashboard"><img src="/images/logo.svg" alt="Nuobo Holiday Inflatables" width="248" height="64"></a>
+<button class="close-nav" type="button" aria-label="关闭导航"><i data-i="close"></i></button></div>
+<nav aria-label="管理菜单"><p>业务中心</p><a href="/admin/dashboard" th:classappend="${activePage=='dashboard'} ? 'active' : ''"><i data-i="dashboard"></i><span>运营概览</span></a>
+<a href="/admin/messages" th:classappend="${activePage=='messages'} ? 'active' : ''"><i data-i="messages"></i><span>询盘线索</span></a>
+<a href="/admin/buyer-care" th:classappend="${activePage=='care'} ? 'active' : ''"><i data-i="messages"></i><span>消息与售后</span><b class="care-count" th:text="${@buyerHubController.pendingCount()}">0</b></a><a href="/admin/orders" th:classappend="${activePage=='orders'} ? 'active' : ''"><i data-i="orders"></i><span>订单管理</span></a>
+<p>商品与客户</p><a href="/admin/products" th:classappend="${activePage=='products'} ? 'active' : ''"><i data-i="products"></i><span>产品管理</span></a>
+<a href="/admin/users" th:classappend="${activePage=='users'} ? 'active' : ''"><i data-i="users"></i><span>用户管理</span></a>
+<a href="/admin/reviews" th:classappend="${activePage=='reviews'} ? 'active' : ''"><i data-i="reviews"></i><span>评论管理</span></a>
+<a href="/admin/coupons" th:classappend="${activePage=='coupons'} ? 'active' : ''"><i data-i="coupons"></i><span>优惠券</span></a>
+<p>网站配置</p><a href="/admin/pages" th:classappend="${activePage=='pages'} ? 'active' : ''"><i data-i="pages"></i><span>内容管理</span></a>
+<a href="/admin/shipping" th:classappend="${activePage=='shipping'} ? 'active' : ''"><i data-i="shipping"></i><span>运费设置</span></a>
+<a href="/admin/settings" th:classappend="${activePage=='settings'} ? 'active' : ''"><i data-i="settings"></i><span>网站设置</span></a>
+</nav>
+<div class="rail-bottom"><a href="/" target="_blank" rel="noopener"><i data-i="external"></i>访问官网</a><form method="post" th:action="@{/logout}"><button type="submit"><i data-i="exit"></i>退出登录</button></form></div>
+</aside>
+<header class="desk-bar">
+<button type="button" aria-expanded="false" aria-label="打开管理导航" aria-controls="rail" id="menu"><i data-i="menu"></i></button>
+<div class="crumb"><a href="/admin/dashboard">管理后台</a><span> / </span><b id="section-name"></b></div>
+<div class="bar-end"><button class="find" type="button"><i data-i="search"></i>查找功能 <kbd>Ctrl K</kbd></button>
+<a class="account-link" href="/account"><i data-i="users"></i><span th:text="${currentUser?.name ?: '管理员'}">管理员</span></a></div>
+</header>
+<dialog id="jump" aria-label="查找功能"><div class="jump-field"><i data-i="search"></i><input type="search" placeholder="输入功能名，如产品、运费…" aria-label="搜索后台功能"><button type="button" class="dismiss" aria-label="关闭"><i data-i="close"></i></button></div><nav></nav></dialog>
+</th:block></body></html>

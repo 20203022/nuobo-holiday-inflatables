@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nuobo.store/sitemap.xml

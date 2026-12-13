@@ -13,8 +13,10 @@ public class ContactService {
 
     private final ContactMessageRepository contactRepo;
     private final EmailService emailService;
+    private final BuyerLibrary library;
 
-    public ContactService(ContactMessageRepository contactRepo, EmailService emailService) {
+    public ContactService(ContactMessageRepository contactRepo, EmailService emailService, BuyerLibrary library) {
+        this.library = library;
         this.contactRepo = contactRepo;
         this.emailService = emailService;
     }
@@ -68,6 +70,7 @@ public class ContactService {
             .status("NEW")
             .build();
         contactRepo.save(cm);
+        library.record(cm.getId());
         String detail = "Company: " + safe(company) + "<br>Country: " + safe(country) + "<br>Phone: " + safe(phone) +
             "<br>Product: " + safe(productModel) + "<br>Product name: " + safe(productName) +
             "<br>Page: " + safe(pageUrl) + "<br>Quantity: " + (quantity == null ? "" : quantity) +

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('优惠券表单')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('优惠券表单')}"></head>
+<body class="view-coupon-form">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('coupons')"></div>
-    <main class="admin-main admin-main-refresh">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('coupons')}"></div>
+    <main id="workspace" class="admin-main admin-main-refresh">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <a href="/admin/coupons" class="back-link">&#8592; 返回优惠券列表</a>
                 <p class="eyebrow">Coupon Form</p>
@@ -14,7 +14,7 @@
             </div>
         </div>
         <div class="admin-card admin-form-card">
-            <form method="post" action="/admin/coupons/save" class="admin-stacked-form">
+            <form method="post" th:action="@{/admin/coupons/save}" class="admin-stacked-form">
                 <input type="hidden" name="id" th:value="${coupon.id}">
                 <div class="admin-form-grid two">
                     <div>

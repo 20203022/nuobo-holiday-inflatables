@@ -1,38 +1,40 @@
 # Nuobo Holiday Inflatables
 
-Nuobo is a B2B/B2C independent storefront for holiday inflatable decorations. The site combines a product catalog, single-item cart, multi-product wholesale inquiry, account area, administrator dashboard, editorial company content, and a Three.js global-market experience.
+[Nuobo](https://nuobo.store/) is an English-language holiday inflatables storefront with a Chinese operations dashboard. The Spring Boot application uses Thymeleaf, Spring Security and JPA. This repository publishes the storefront assets, templates and selected Java sources. The full backend build, production configuration, customer uploads and database stay private.
 
-The current storefront is built around Spring Boot, Thymeleaf, Spring Security, JPA, Vue/Element Plus runtime assets, and a locally bundled Three.js scene. Product images remain the source of truth; WebGL scenes use product photography as textured planes and fall back to the original images when WebGL is unavailable.
+## December 2026 storefront update
 
-## Features
+- Browse Christmas and Halloween collections with a scroll-driven product showcase, an interactive globe, display concepts and the original Nuobo logo.
+- Search by name, model, theme or height. Suggestions and search results share the same server matcher. Whole-foot queries use rounded heights. The catalog size filter uses the longest dimension.
+- Open a quick view, switch metres and feet, and compare up to three designs across pages. Unit and comparison preferences are local to the browser.
+- Request wholesale quantities independently of available retail stock. The mobile product page includes a fixed quote bar. Quote drafts are local to the browser. Signed-in buyers can save buying lists to their account.
+- Manage favorites, address books, order tracking, notifications, inquiry follow-ups and after-sales cases. Staff use the Chinese dashboard to manage the catalog, orders, inquiries and buyer conversations.
+- Online payment remains disabled. A quote or support request does not initiate a payment or refund.
 
-- Christmas and Halloween catalog with 12 products per page.
-- Product search with model/name/size/holiday suggestions.
-- Cart quantity persistence, live totals, stock clamping, and checkout entry.
-- Multi-product wholesale inquiry with per-product quantities and CSV export in the admin area.
-- User accounts, password reset, account orders, admin navigation, and POST-only logout.
-- Admin dashboard with order, inquiry, product completeness, and privacy-friendly storefront event metrics.
-- Product, company, production, quality-control, and export-market content.
-- Large animated globe, wave effect, product-film dialog, reduced-motion support, and WebGL fallback.
-- Payment entry retained as a disabled placeholder. Online payment currently does not create orders or call a payment provider.
+## Source layout
 
-## Repository layout
-
-| Path | Purpose |
+| Repository path | Spring Boot destination |
 | --- | --- |
-| `*.html` | Thymeleaf storefront templates |
-| `admin/` | Administrator templates |
-| `*.java` | Controller, service, model, and configuration source snapshot |
-| `images/`, `videos/`, `fonts/` | Storefront assets |
-| `vendor/` | Local Vue/Element Plus and Three.js browser bundles |
-| `build/` | Frontend runtime build metadata and build script; dependencies are ignored |
-| `scripts/` | Reproducible browser, catalog, asset, and regression checks |
-| `ASSET-SOURCES.md` | Image, font, map, and library attribution record |
-| `output/` | Local audit artifacts; intentionally excluded from Git |
+| Root Java files | `src/main/java/` by package declaration |
+| Root HTML files, `admin/`, `account/`, `error/`, `fragments/` | `src/main/resources/templates/` |
+| `messages/` | `src/main/resources/messages/` |
+| Root CSS and JS, `vendor/` | `src/main/resources/static/css/` and `static/js/` |
+| `images/`, `fonts/`, runtime video and site assets | `src/main/resources/static/` |
 
-The workspace is a source snapshot of the deployed application rather than a complete Maven project. The production Spring Boot JAR and server-only configuration stay outside this repository. Add the original Maven/Gradle project metadata before using this repository as a standalone backend build.
+## Validate and export
 
-## Frontend asset build
+With Python 3.9+ installed, run these commands from the repository root. The first checks template references. The second writes an overlay to a new directory and refuses to overwrite an existing one.
+
+```sh
+python scripts/export-snapshot.py
+python scripts/export-snapshot.py output/nuobo-release
+```
+
+Merge the exported `src/main/` tree into the matching private Java 17 project. Preserve local environment bindings, account provisioning, runtime uploads and database records. A clean checkout alone cannot build the production JAR. See [deployment and smoke tests](docs/DEPLOYMENT.md).
+
+The active buyer scripts and styles are linked in `index.html` and `layout.html`. The admin shell uses `admin/fragments.html`. Keep the versioned directories together. Some earlier templates and artwork remain for reference.
+
+## Earlier frontend runtime build
 
 Node.js 18+ is recommended. Build the local Vue/Element Plus runtime from the `build` directory:
 
@@ -44,9 +46,9 @@ npm run build
 
 The generated runtime is copied into the storefront static asset location by the build script. `build/node_modules` and generated output are ignored.
 
-## Browser checks
+## Historical browser checks
 
-The browser checks use the Playwright CLI and a real desktop browser. Install Node.js/npm and run from the repository root:
+These scripts target earlier storefront versions. Review their selectors against the current templates before use. The browser checks use the Playwright CLI and a real desktop browser. Install Node.js/npm and run from the repository root:
 
 ```powershell
 npx --yes @playwright/cli -s=nuobo open --browser msedge --config scripts/browser-live.json

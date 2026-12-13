@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout::head('Order Detail')"></head>
+<body class="bg-dark text-white">
+<div id="app" class="min-h-screen flex flex-col">
+    <header th:replace="layout::navbar"></header>
+    <main class="flex-1">
+        <section class="section account-page">
+            <div class="container"><div class="hub-top"><a href="/account" class="hub-home">Buyer center</a>
+ <a href="/account/notifications" class="hub-bell" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 20a2 2 0 0 0 4 0"/></svg><span>Notifications</span><b hidden data-unread></b></a>
+ <form th:action="@{/logout}" method="post" class="hub-logout"><button type="submit"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>Log out</button></form></div></div><div class="container ed-desk"><aside class="ed-rail"><a class="ed-buyer" href="/account"><i data-glyph="user"></i>Buyer center</a><nav aria-label="Buyer center"><a href="/account"><i data-glyph="grid"></i>Overview</a><a href="/account/notifications"><i data-glyph="mail"></i>Notifications</a><a href="/account/orders" aria-current="page"><i data-glyph="box"></i>My orders</a><a href="/account/tracking"><i data-glyph="world"></i>Order tracking</a><a href="/account/lists"><i data-glyph="list"></i>Buying lists</a><a href="/account/saved"><i data-glyph="heart"></i>Favorites</a><a href="/account/inquiries"><i data-glyph="pen"></i>My inquiries</a><a href="/account/service"><i data-glyph="help"></i>After-sales</a><a href="/account/addresses"><i data-glyph="pin"></i>Address book</a><a href="/account/profile"><i data-glyph="user"></i>Profile</a><a href="/account/password"><i data-glyph="shield"></i>Password</a></nav><a href="/contact"><i data-glyph="mail"></i>Contact sales</a></aside><div class="ed-content">
+                <div class="account-header-row fade-in">
+                    <a href="/account/orders" class="back-link">&#8592; Back to Orders</a>
+                    <div class="order-detail-hero">
+                        <div>
+                            <p class="eyebrow">Order Detail</p>
+                            <h1 class="page-title" th:text="${order.orderNo}">Order No</h1>
+                            <p class="order-date" th:text="${#temporals.format(order.createdAt, 'yyyy-MM-dd HH:mm')}">Date</p>
+                        </div>
+                        <div class="order-detail-status">
+                            <span class="order-status" th:classappend="'order-status-' + ${#strings.toLowerCase(order.status)}" th:text="${order.status.name() == 'PENDING_PAYMENT' ? 'Pending Payment' : (order.status.name() == 'PAID' ? 'Paid' : (order.status.name() == 'SHIPPED' ? 'Shipped' : (order.status.name() == 'DELIVERED' ? 'Delivered' : (order.status.name() == 'CANCELLED' ? 'Cancelled' : 'Refunded'))))}">Status</span>
+                            <strong th:text="'$' + ${#numbers.formatDecimal(order.total, 1, 2)}">$0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${success}" class="alert alert-success fade-in" th:text="${success}"></div>
+                <div th:if="${error}" class="alert alert-error fade-in" th:text="${error}"></div>
+
+                <div class="hub-row hub-actions" id="hub-order" th:attr="data-oid=${order.id}"><a th:href="@{/account/tracking(order=${order.id})}">Track order</a><button type="button" data-repeat>Request a new quote</button><a th:href="@{/account/service(order=${order.id})}">Get help with this order</a><button type="button" data-print>Print order</button></div><div class="order-detail-grid">
+                    <div class="order-detail-main">
+                        <div class="order-timeline profile-card fade-in">
+                            <div class="timeline-steps" th:unless="${order.status.name()=='CANCELLED' or order.status.name()=='REFUNDED'}">
+                                <div class="timeline-step" th:classappend="${order.status.name() == 'PENDING_PAYMENT' or order.status.name() == 'PAID' or order.status.name() == 'SHIPPED' or order.status.name() == 'DELIVERED'} ? 'completed' : ''">
+                                    <div class="timeline-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    </div>
+                                    <span class="timeline-label">Placed</span>
+                                    <span class="timeline-date" th:if="${order.createdAt}" th:text="${#temporals.format(order.createdAt, 'MMM dd, yyyy')}">Date</span>
+                                </div>
+                                <div class="timeline-step" th:classappend="${order.status.name() == 'PAID' or order.status.name() == 'SHIPPED' or order.status.name() == 'DELIVERED'} ? 'completed' : ''">
+                                    <div class="timeline-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v6M12 1l-3 3m3-3l3 3"/><path d="M4 12H2v8a2 2 0 002 2h16a2 2 0 002-2v-8h-2"/></svg>
+                                    </div>
+                                    <span class="timeline-label">Paid</span>
+                                    <span class="timeline-date" th:if="${order.paidAt}" th:text="${#temporals.format(order.paidAt, 'MMM dd, yyyy')}">Date</span>
+                                </div>
+                                <div class="timeline-step" th:classappend="${order.status.name() == 'SHIPPED' or order.status.name() == 'DELIVERED'} ? 'completed' : ''">
+                                    <div class="timeline-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                                    </div>
+                                    <span class="timeline-label">Shipped</span>
+                                    <span class="timeline-date" th:if="${order.shippedAt}" th:text="${#temporals.format(order.shippedAt, 'MMM dd, yyyy')}">Date</span>
+                                </div>
+                                <div class="timeline-step" th:classappend="${order.status.name() == 'DELIVERED'} ? 'completed' : ''">
+                                    <div class="timeline-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    </div>
+                                    <span class="timeline-label">Delivered</span>
+                                    <span class="timeline-date" th:if="${order.deliveredAt}" th:text="${#temporals.format(order.deliveredAt, 'MMM dd, yyyy')}">Date</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-card fade-in order-items-panel">
+                            <div class="account-panel-head">
+                                <div>
+                                    <p class="eyebrow">Products</p>
+                                    <h3>Ordered items</h3>
+                                </div>
+                            </div>
+                            <div class="order-item-row" th:each="item,stat : ${items}">
+                                <img th:if="${item.productImage}" th:src="${item.productImage}" alt="" class="order-item-img">
+                                <img th:if="${item.productImage == null}" src="/images/placeholder.svg" alt="" class="order-item-img">
+                                <div class="order-item-info">
+                                    <p class="order-item-name" th:text="${item.productName}">Product</p>
+                                    <p class="order-item-model" th:text="${item.productModel}">Model</p>
+                                    <p class="order-item-price" th:text="'$' + ${#numbers.formatDecimal(item.unitPrice, 1, 2)} + ' x ' + ${item.quantity}">$59 x 1</p>
+                                </div>
+                                <div class="order-item-total">
+                                    <span th:text="'$' + ${#numbers.formatDecimal(item.subtotal, 1, 2)}">$59</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div th:if="${order.trackingNumber}" class="profile-card fade-in order-info-card">
+                            <h3 class="card-title-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                                <span>Tracking</span>
+                            </h3>
+                            <div class="order-info-text">
+                                <p th:text="'Carrier: ' + ${order.trackingCompany}">Carrier</p>
+                                <p th:text="'Tracking: ' + ${order.trackingNumber}">Tracking</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="order-detail-aside">
+                        <div class="profile-card fade-in order-info-card">
+                            <h3 class="card-title-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <span>Shipping Address</span>
+                            </h3>
+                            <div class="order-info-text">
+                                <p th:text="${order.shippingName}">Name</p>
+                                <p th:text="${order.shippingPhone}">Phone</p>
+                                <p th:text="${order.shippingAddress + ', ' + order.shippingCity + ', ' + order.shippingState + ' ' + order.shippingZip}">Address</p>
+                            </div>
+                            <a th:if="${order.status.name() == 'PENDING_PAYMENT'}" th:href="@{'/account/orders/' + ${order.id} + '/edit'}" class="btn btn-outline btn-sm mt-2">Edit Address</a>
+                        </div>
+
+                        <div class="profile-card fade-in order-info-card order-summary-card">
+                            <h3 class="card-title-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                <span>Order Summary</span>
+                            </h3>
+                            <div class="order-summary-rows">
+                                <div class="order-summary-row">
+                                    <span>Subtotal</span>
+                                    <span th:text="'$' + ${#numbers.formatDecimal(order.subtotal, 1, 2)}">$0</span>
+                                </div>
+                                <div class="order-summary-row" th:if="${order.discountAmount > 0}">
+                                    <span>Discount</span>
+                                    <span class="text-green-500" th:text="'-$' + ${#numbers.formatDecimal(order.discountAmount, 1, 2)}">-$0</span>
+                                </div>
+                                <div class="order-summary-row">
+                                    <span>Shipping</span>
+                                    <span th:if="${order.shippingFee == 0}" class="text-green-500 text-sm">Free</span>
+                                    <span th:if="${order.shippingFee > 0}" th:text="'$' + ${#numbers.formatDecimal(order.shippingFee, 1, 2)}">$0</span>
+                                </div>
+                                <div class="order-summary-row order-summary-total">
+                                    <span>Total</span>
+                                    <span th:text="'$' + ${#numbers.formatDecimal(order.total, 1, 2)}">$0</span>
+                                </div>
+                            </div>
+                            <a th:if="${order.status.name() == 'PENDING_PAYMENT'}" th:href="@{/contact(order=${order.orderNo})}" class="btn btn-gold w-full">Ask about payment</a>
+                        </div>
+
+                        <form th:if="${order.status.name() == 'PENDING_PAYMENT'}" class="fade-in cancel-order-form" method="post" th:action="@{'/account/orders/' + ${order.id} + '/cancel'}" onsubmit="return confirm('Are you sure you want to cancel this order?')">
+                            <button type="submit" class="btn btn-sm btn-danger-soft">Cancel Order</button>
+                        </form>
+                    </aside>
+                </div>
+            </div></div></section>
+    </main>
+    <footer th:replace="layout::footer"></footer>
+</div>
+</body>
+</html>

@@ -34,3 +34,19 @@ scripts/remote-*.py
 scripts/check-auth-nav.py
 scripts/verify-payment-disabled.py
 scripts/verify-performance-server.py
+
+# Local Spring Boot builds, runtime data and private configuration
+target/
+uploads/
+backups/
+*.sql
+*.sql.gz
+*.log
+*.bak
+*.pem
+*.key
+*.p12
+*.jks
+application-prod*.yml
+application-prod*.yaml
+application-prod*.properties

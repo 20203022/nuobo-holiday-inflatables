@@ -103,7 +103,12 @@ public class PageController {
         }
         Integer totalQuantity = selectedProducts.isEmpty()
             ? inquiryQuantity
-            : selectedProducts.stream().mapToInt(product -> requestedQuantities.getOrDefault(product.getId(), 1)).sum();
+            : Integer.valueOf(selectedProducts.stream().mapToInt(product -> requestedQuantities.getOrDefault(product.getId(), 1)).sum());
+        if (selectedModels.length() > 255 && !selectedProducts.isEmpty()) {
+            String models = selectedProducts.stream().map(Product::getModel)
+                .reduce((first, next) -> first + ", " + next).orElse("");
+            selectedModels = models.length() <= 255 ? models : selectedProducts.size() + " models (see inquiry details)";
+        }
         contactService.submitContact(name, email, company, country, phone, enrichedMessage,
             productInquiry || !selectedProducts.isEmpty(), selectedModels, totalQuantity, "CONTACT_MULTI_PRODUCT");
         ra.addFlashAttribute("success", "Message sent successfully!");

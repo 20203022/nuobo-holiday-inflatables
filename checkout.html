@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="layout::head('Checkout | Nuobo')"></head>
 <body class="bg-dark text-white">
 <div id="app" class="min-h-screen flex flex-col">
@@ -31,7 +31,7 @@
                                 </div>
                                 <span>Required</span>
                             </div>
-                            <form id="checkoutForm" class="checkout-form">
+                            <form id="checkoutForm" class="checkout-form"><div id="use-book"></div>
                                 <div class="form-row-quote">
                                     <div class="form-group">
                                         <label class="form-label" th:text="#{checkout.fullName}">Full Name</label>

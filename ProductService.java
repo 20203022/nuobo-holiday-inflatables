@@ -75,9 +75,10 @@ public class ProductService {
         String normalizedAvailability = normalize(availability);
         String normalizedBuyerNeed = normalize(buyerNeed);
 
+        CatalogMatch search = new CatalogMatch(normalizedQuery);
         List<Product> filtered = getAllPublished().stream()
             .filter(product -> category == null || product.getCategory() == category)
-            .filter(product -> normalizedQuery.isBlank() || matchesQuery(product, normalizedQuery))
+            .filter(product -> normalizedQuery.isBlank() || search.test(product))
             .filter(product -> normalizedHeight.isBlank() || matchesHeight(product, normalizedHeight))
             .filter(product -> normalizedAvailability.isBlank() || matchesAvailability(product, normalizedAvailability))
             .filter(product -> normalizedBuyerNeed.isBlank() || matchesBuyerNeed(product, normalizedBuyerNeed))
@@ -93,7 +94,7 @@ public class ProductService {
         String normalized = normalize(query);
         if (normalized.isBlank()) return List.of();
         return getAllPublished().stream()
-            .filter(product -> matchesQuery(product, normalized))
+            .filter(new CatalogMatch(normalized))
             .sorted(Comparator.comparing(Product::getSalesCount).reversed()
                 .thenComparing(Product::getCreatedAt, Comparator.nullsLast(Comparator.reverseOrder())))
             .limit(Math.max(1, Math.min(limit, 10)))
@@ -145,15 +146,6 @@ public class ProductService {
         } catch (IOException e) {
             throw new RuntimeException("Failed to save image", e);
         }
-    }
-
-    private boolean matchesQuery(Product product, String query) {
-        return contains(product.getNameEn(), query)
-            || contains(product.getNameCn(), query)
-            || contains(product.getModel(), query)
-            || contains(product.getFeatureTagsEn(), query)
-            || contains(product.getDescriptionEn(), query)
-            || contains(product.getSizeInfo(), query);
     }
 
     private boolean matchesHeight(Product product, String height) {

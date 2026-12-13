@@ -4,13 +4,26 @@ This document describes the release expectations for the Nuobo storefront. It in
 
 ## Release checklist
 
-1. Build the local Vue/Element Plus runtime from `build/`.
-2. Compile the Spring Boot application from the private backend build project.
-3. Run the browser checks against a staging environment.
-4. Confirm product images, catalog pagination, cart totals, inquiry quantities, account navigation, and admin access.
-5. Confirm the payment entry remains disabled until currency and payment-provider approval are complete.
-6. Back up the previous application artifact and database before a production restart.
-7. Verify `/`, `/products`, both category routes, `/contact`, `/inquiry`, `/cart`, `/login`, and `/admin/dashboard` after deployment.
+1. Run `python scripts/export-snapshot.py output/nuobo-release` with a fresh output directory. Copy the exported sources and assets into the corresponding private build project. Keep the private account bootstrap and environment bindings configured for that environment.
+2. Back up the current program, database and uploads. Build with Java 17 and Java parameter names enabled. Test against a separate database with mail delivery disabled or captured locally.
+3. Check the customer and admin flows below before deployment. Keep all templates, browser assets and Java classes on the same release.
+4. Confirm the original logo, favicon, 3D hero, static fallback, reduced motion, and responsive product view. Verify dynamic pages are not cached across sessions.
+5. After deployment, validate the public catalog, site assets and sign-in redirects. Roll back the application if checks fail. Preserve newly created buyer data.
+
+## Buyer data and smoke tests
+
+The buyer services create the following tables if absent. Arrange schema permissions or provision them from the definitions in `BuyerLibrary.java` and `BuyerHubController.java` first.
+
+- `nuobo_buyer_items` links favorites and signed-in inquiries to account IDs.
+- `nb_addresses` and `nb_purchase_lists` store addresses and versioned buying lists.
+- `nb_service_cases`, `nb_buyer_comments` and `nb_buyer_reads` track support conversations and read status.
+
+Use only test customers for write tests. Existing guest messages do not establish account ownership.
+
+- Search for `Santa Claus`, `Christmas arch`, `6 ft` and a complete model number. Check suggestions and pagination.
+- Select three products from different pages. Set a wholesale quantity above available stock. Verify the quote keeps the requested amount while the retail cart enforces stock.
+- Use two test accounts to verify isolation of saved lists, addresses and messages. Try a stale list revision, submit a support follow-up and verify the staff response appears without internal notes.
+- Test the POST logout button. Confirm anonymous visitors are directed to sign in and that customer accounts cannot open admin buyer conversations.
 
 ## Runtime requirements
 

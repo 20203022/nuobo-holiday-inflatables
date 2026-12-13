@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('订单管理')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('订单管理')}"></head>
+<body class="view-orders">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('orders')"></div>
-    <main class="admin-main">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('orders')}"></div>
+    <main id="workspace" class="admin-main">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <p class="eyebrow">Order Operations</p>
                 <h1>订单管理</h1>
@@ -20,7 +20,7 @@
             <a th:href="@{/admin/orders(status='PAID')}" class="btn btn-sm" th:classappend="${param.status != null && param.status[0] == 'PAID'} ? 'btn-gold' : 'btn-outline'">已付款</a>
             <a th:href="@{/admin/orders(status='SHIPPED')}" class="btn btn-sm" th:classappend="${param.status != null && param.status[0] == 'SHIPPED'} ? 'btn-gold' : 'btn-outline'">已发货</a>
             <a th:href="@{/admin/orders(status='DELIVERED')}" class="btn btn-sm" th:classappend="${param.status != null && param.status[0] == 'DELIVERED'} ? 'btn-gold' : 'btn-outline'">已送达</a>
-            <a th:href="@{/admin/orders(status='CANCELLED')}" class="btn btn-sm" th:classappend="${param.status != null && param.status[0] == 'CANCELLED'} ? 'btn-gold' : 'btn-outline'">已取消</a>
+            <a th:href="@{/admin/orders(status='CANCELLED')}" class="btn btn-sm" th:classappend="${param.status != null && param.status[0] == 'CANCELLED'} ? 'btn-gold' : 'btn-outline'">已取消</a><a href="/admin/orders?status=REFUNDED" class="btn btn-sm" th:classappend="${param.status != null and param.status[0]=='REFUNDED'} ? 'btn-gold' : 'btn-outline'">已退款</a>
         </div>
 
         <div class="admin-card admin-table-card">
@@ -43,7 +43,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr th:each="order : ${orders}">
+                    <tr th:each="order : ${orders}" th:attr="data-track=${order.trackingNumber}">
                         <td>
                             <a th:href="@{/admin/orders/{id}(id=${order.id})}" class="admin-order-link" th:text="${order.orderNo}">NUOBO-001</a>
                         </td>

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('内容管理')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('内容管理')}"></head>
+<body class="view-pages">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('pages')"></div>
-    <main class="admin-main admin-main-refresh">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('pages')}"></div>
+    <main id="workspace" class="admin-main admin-main-refresh">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <p class="eyebrow">Content</p>
                 <h1>内容管理</h1>
-                <p>维护关于我们、常见问题、隐私政策和退货政策内容。</p>
+                <p>维护中英文内容。关于我们和常见问题当前使用独立的前台模板。</p>
             </div>
         </div>
         <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
@@ -20,7 +20,7 @@
                 <button class="page-tab btn btn-sm btn-outline" onclick="switchPage('privacy', this)" type="button">隐私政策</button>
                 <button class="page-tab btn btn-sm btn-outline" onclick="switchPage('return-policy', this)" type="button">退货政策</button>
             </div>
-            <form method="post" action="/admin/pages" class="admin-stacked-form" id="pageForm">
+            <form method="post" th:action="@{/admin/pages}" class="admin-stacked-form" id="pageForm">
                 <input type="hidden" name="pageKey" id="pageKey" th:value="${activePage ?: 'about'}">
                 <div>
                     <label class="form-label">英文内容</label>
@@ -37,6 +37,8 @@
 </div>
 <script th:inline="javascript">
 function switchPage(key, button) {
+    if (window.pendingContent && !window.confirm("切换页面会放弃当前未保存的更改，确认切换？")) return;
+    window.pendingContent = false;
     document.getElementById('pageKey').value = key;
     document.querySelectorAll('.page-tab').forEach(function(b) {
         b.classList.remove('btn-gold');

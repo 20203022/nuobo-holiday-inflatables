@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('订单详情')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('订单详情')}"></head>
+<body class="view-order-detail">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('orders')"></div>
-    <main class="admin-main admin-main-refresh">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('orders')}"></div>
+    <main id="workspace" class="admin-main admin-main-refresh">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <a href="/admin/orders" class="back-link">&#8592; 返回订单列表</a>
                 <p class="eyebrow">Order Detail</p>
@@ -43,7 +43,11 @@
             </section>
         </div>
 
-        <section class="admin-card admin-action-panel">
+        <section class="admin-card admin-table-card" th:with="lines=${@orderService.getItems(order.id)}">
+  <div class="admin-card-toolbar"><h3 class="admin-card-title">订单商品</h3></div><div class="table-container"><table class="table"><thead><tr><th>商品名称</th><th>型号</th><th>单价</th><th>数量</th><th>小计</th></tr></thead><tbody>
+  <tr th:each="line : ${lines}"><td th:text="${line.productName}"></td><td th:text="${line.productModel}"></td><td th:text="'$'+${#numbers.formatDecimal(line.unitPrice,1,2)}"></td><td th:text="${line.quantity}"></td><td th:text="'$'+${#numbers.formatDecimal(line.subtotal,1,2)}"></td></tr>
+  <tr th:if="${#lists.isEmpty(lines)}"><td colspan="5">暂无商品明细</td></tr></tbody></table></div></section>
+  <section class="admin-card admin-action-panel">
             <div class="admin-card-toolbar">
                 <div>
                     <h3 class="admin-card-title">订单操作</h3>
@@ -58,8 +62,8 @@
                 </form>
                 <form method="post" th:action="@{/admin/orders/{id}/ship(id=${order.id})}" class="admin-inline-form admin-inline-form-wide">
                     <label class="form-label">发货</label>
-                    <input type="text" name="company" class="input" placeholder="物流公司" required>
-                    <input type="text" name="trackingNo" class="input" placeholder="物流单号" required>
+                    <input type="text" aria-label="物流公司" name="company" class="input" placeholder="物流公司" required>
+                    <input type="text" aria-label="物流单号" name="trackingNo" class="input" placeholder="物流单号" required>
                     <button type="submit" class="btn btn-gold btn-sm">标记发货</button>
                 </form>
                 <form method="post" th:action="@{/admin/orders/{id}/cancel(id=${order.id})}" onsubmit="return confirm('确认取消该订单？')">

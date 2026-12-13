@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout::head('Page Not Found')"></head>
+<body class="bg-dark text-white">
+<div th:replace="layout::navbar"></div>
+<div class="min-h-screen flex items-center justify-center px-4" style="min-height:80vh">
+    <div class="text-center">
+        <div class="text-9xl font-bold text-gold mb-4" style="font-family:'Playfair Display',serif;font-size:8rem;line-height:1;text-shadow:0 0 60px rgba(212,168,83,0.3);">404</div>
+        <h1 class="text-2xl mb-4" style="font-family:'Playfair Display',serif;">Page Not Found</h1>
+        <p class="text-gray-500 mb-8 max-w-md mx-auto">The page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
+        <a href="/" class="btn btn-gold">← Back to Home</a>
+    </div>
+</div>
+<div th:replace="layout::footer"></div>
+</body>
+</html>

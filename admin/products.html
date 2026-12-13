@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="layout::head('产品管理')"></head>
-<body class="bg-dark text-white">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments::head('产品管理')}"></head>
+<body class="view-products">
 <div class="admin-layout">
-    <div th:replace="admin/fragments::sidebar('products')"></div>
-    <main class="admin-main admin-main-refresh">
-        <div class="admin-page-head">
+    <div th:replace="~{admin/fragments::sidebar('products')}"></div>
+    <main id="workspace" class="admin-main admin-main-refresh">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div><div class="admin-page-head">
             <div>
                 <p class="eyebrow">Product Catalog</p>
                 <h1>产品管理</h1>
-                <p>维护产品图片、型号、分类、价格、库存和上下架状态。</p>
+                <p>按名称、型号、库存和上架状态查找产品。</p>
             </div>
-            <a href="/admin/products/new" class="btn btn-gold btn-sm">新增产品</a>
+            <a href="/admin/products/new" class="btn btn-gold btn-sm"><i data-i="plus"></i>新增产品</a>
         </div>
 
         <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
@@ -38,15 +38,15 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr th:each="p : ${products}">
+                    <tr th:each="p : ${products}" th:attr="data-category=${p.category},data-stock=${p.stock},data-sales=${p.salesCount},data-price=${p.displayPrice},data-live=${p.published}">
                         <td>
-                            <img th:if="${p.images != null and p.images.size() > 0}" th:src="${p.images[0].imagePath}" class="admin-product-thumb" alt="">
+                            <img loading="lazy" th:if="${p.images != null and p.images.size() > 0}" th:src="${p.images[0].imagePath}" class="admin-product-thumb" alt="">
                             <span th:if="${p.images == null or p.images.size() == 0}" class="admin-product-thumb admin-product-thumb-empty">无图</span>
                         </td>
                         <td>
-                            <div class="admin-product-cell">
-                                <strong th:text="${p.nameCn != null && !#strings.isEmpty(p.nameCn) ? p.nameCn : p.nameEn}">产品名称</strong>
-                                <span th:text="${p.model}">型号</span>
+                            <div class="admin-product-cell"><a th:href="@{/admin/products/edit/{id}(id=${p.id})}">
+                                <strong th:text="${p.nameEn}">产品名称</strong></a>
+                                <span th:text="${p.model}">型号</span><small class="nb-cn" th:text="${p.nameCn}"></small>
                             </div>
                         </td>
                         <td><span class="badge" th:text="${p.category.name() == 'CHRISTMAS' ? '圣诞' : '万圣节'}">分类</span></td>
@@ -57,7 +57,7 @@
                         <td th:text="${p.salesCount}">0</td>
                         <td><span class="badge" th:classappend="${p.published} ? 'badge-paid' : 'badge-pending-payment'" th:text="${p.published} ? '已上架' : '未上架'">已上架</span></td>
                         <td>
-                            <div class="admin-row-actions">
+                            <div class="admin-row-actions"><a class="btn btn-outline btn-sm" th:if="${p.published}" th:href="@{/product/{id}(id=${p.id})}" target="_blank" rel="noopener" aria-label="查看前台产品" title="查看前台产品"><i data-i="external"></i></a>
                                 <a th:href="@{/admin/products/edit/{id}(id=${p.id})}" class="btn btn-outline btn-sm">编辑</a>
                                 <form th:action="@{/admin/products/delete/{id}(id=${p.id})}" method="post" onsubmit="return confirm('确认删除这个产品？')">
                                     <button type="submit" class="btn btn-sm btn-danger-soft">删除</button>
